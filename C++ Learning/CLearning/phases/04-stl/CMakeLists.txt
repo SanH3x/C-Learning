@@ -1,0 +1,21 @@
+clearning_add_examples(p04
+    sales_report.cpp
+    examples/algorithms.cpp
+    examples/iterators.cpp
+    examples/sequence/array.cpp
+    examples/sequence/vector.cpp
+    examples/sequence/deque.cpp
+    examples/sequence/list.cpp
+    examples/sequence/forward_list.cpp
+    examples/adapters/stack.cpp
+    examples/adapters/queue.cpp
+    examples/adapters/priority_queue.cpp
+    examples/associative/set.cpp
+    examples/associative/multiset.cpp
+    examples/associative/map.cpp
+    examples/associative/multimap.cpp
+    examples/unordered/unordered_set.cpp
+    examples/unordered/unordered_map.cpp
+    examples/unordered/unordered_multimap.cpp
+    examples/utilities/pair.cpp
+    examples/utilities/tuple.cpp)

@@ -185,8 +185,8 @@ r2 = r2_score(df_cv['y'], df_cv['yhat'])
 html_metricas = f"""
 <div style="background-color:#1c1c1c; padding:20px; border-radius:10px;">
   <ul style="color:#FFFFFF; font-size:16px;">
-    <li><b>RMSE:</b> {df_p['rmse'].mean():.2f}</li>
-    <li><b>MAE:</b> {df_p['mae'].mean():.2f}</li>
+    <li><b>RMSE:</b> {df_p['rmse'].mean():.3f}</li>
+    <li><b>MAE:</b> {df_p['mae'].mean():.3f}</li>
     <li><b>MAPE:</b> {df_p['mape'].mean() * 100:.2f}%</li>
     <li><b>Coverage:</b> {df_p['coverage'].mean() * 100:.2f}%</li>
     <li><b>R²:</b> {r2:.4f}</li>
@@ -223,7 +223,7 @@ st.sidebar.markdown(html_sidebar, unsafe_allow_html=True)
 # Aviso
 st.sidebar.markdown("""
 <div style="background-color:#333;padding:15px;border-radius:10px;margin-top:20px;">
-  <p style="color:#CCCCCC; font-size:14px; font-style:italic;">
+  <p style="color:#fafafa; font-size:14px; font-style:italic;">
     ⚠️ <strong>Atenção:</strong><br>
     Utilize essas previsões como <b>suporte</b> à decisão, <b>não como garantia</b> de resultado.
   </p>

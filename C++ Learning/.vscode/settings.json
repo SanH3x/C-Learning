@@ -1,0 +1,5 @@
+{
+    "cmake.sourceDirectory": "C:/Users/heito/VSCProjects/C++ Learning/CLearning",
+    "cmake.generator": "MinGW Makefiles",
+    "cmake.configureArgs": ["-DCMAKE_TOOLCHAIN_FILE=C:/Users/heito/VSCProjects/C++ Learning/vcpkg/scripts/buildsystems/vcpkg.cmake"]
+}

@@ -1,0 +1,42 @@
+### Requisições para a extensão "REST Client" do VSCode (ou qualquer cliente .http)
+@host = http://localhost:8080
+
+### Saúde
+GET {{host}}/health
+
+### Criar tarefa
+POST {{host}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Estudar Crow",
+  "description": "Fase 6 do roadmap"
+}
+
+### Listar (todas)
+GET {{host}}/tasks
+
+### Listar (somente concluídas, paginado)
+GET {{host}}/tasks?done=true&limit=10&offset=0
+
+### Buscar por id
+GET {{host}}/tasks/1
+
+### Marcar como concluída (PATCH parcial)
+PATCH {{host}}/tasks/1
+Content-Type: application/json
+
+{ "done": true }
+
+### Substituir (PUT exige title)
+PUT {{host}}/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Novo título",
+  "description": "Nova descrição",
+  "done": false
+}
+
+### Remover
+DELETE {{host}}/tasks/1

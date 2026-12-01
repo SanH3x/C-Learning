@@ -1,0 +1,2 @@
+clearning_add_examples(p01 examples/overloaded_average.cpp)
+add_subdirectory(weighted_average)
