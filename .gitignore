@@ -1,0 +1,36 @@
+# Build
+build/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Binários e artefatos de compilação
+*.exe
+*.obj
+*.o
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.dll
+*.so
+*.dylib
+
+# Bancos SQLite locais (dados de execução)
+*.db
+*.db-shm
+*.db-wal
+
+# Dados gerados pelos exemplos
+people.txt
+
+# IDEs
+.vscode/
+.idea/
+.vs/
+*.user
+
+# SO
+.DS_Store
+Thumbs.db

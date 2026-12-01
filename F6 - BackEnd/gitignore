@@ -1,9 +1,0 @@
-build/
-.vscode/
-*.exe
-*.obj
-*.ilk
-*.pdb
-*.db
-*.db-shm
-*.db-wal
