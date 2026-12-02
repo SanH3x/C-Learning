@@ -1,4 +1,4 @@
-#include "weighted_average/weighted_average.hpp"
+#include "weighted_average.hpp"
 
 namespace fundamentals {
 

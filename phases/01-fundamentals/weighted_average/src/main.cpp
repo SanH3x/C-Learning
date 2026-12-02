@@ -1,4 +1,4 @@
-//Compilar com g++ -std=c++17 -Iinclude src/main.cpp src/weighted_average.cpp -o weighted_average.exe
+//Compilar da pasta weighted_average com g++ -std=c++17 src/main.cpp src/weighted_average.cpp -o weighted_average.exe
 
 // Calculadora de média ponderada interativa (CLI).
 
@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-#include "weighted_average/weighted_average.hpp"
+#include "weighted_average.hpp"
 
 namespace {
 
