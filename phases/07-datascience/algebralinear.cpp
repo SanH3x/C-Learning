@@ -1,12 +1,12 @@
-// Usar seguinte comando para compilar esse arquivo com Eigen: g++ algebralinear.cpp -I
-// ../../../include/eigen-5.0.0 -o alglinear.exe
-
+// Usar seguinte comando para compilar esse arquivo com Eigen: g++ -std=c++17 -O2 -I include/eigen-5.0.0 algebralinear.cpp -o alglinear.exe
 #include <Eigen/Dense>
 #include <iostream>
 
 int main() {
     Eigen::MatrixXd X(3, 2);
-    X << 1, 7, 3, 2, 6, 3;
+    X << 1, 7,
+         3, 2,
+         6, 3;
 
     Eigen::VectorXd y(3);
     y << 2, 5, 6;

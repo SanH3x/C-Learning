@@ -1,3 +1,5 @@
+//Compilar com g++ -std=c++17 -Iinclude src/main.cpp src/weighted_average.cpp -o weighted_average.exe
+
 // Calculadora de média ponderada interativa (CLI).
 
 #include <algorithm>
