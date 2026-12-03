@@ -1,5 +1,4 @@
-#include "weighted_average/weighted_average.hpp"
-
+#include "weighted_average.hpp"
 #include <gtest/gtest.h>
 
 using fundamentals::Assessment;

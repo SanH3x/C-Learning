@@ -1,5 +1,5 @@
 add_library(weighted_average STATIC src/weighted_average.cpp)
-target_include_directories(weighted_average PUBLIC include)
+target_include_directories(weighted_average PUBLIC src)
 target_link_libraries(weighted_average PRIVATE clearning::options)
 
 clearning_add_executable(p01_weighted_average src/main.cpp)
