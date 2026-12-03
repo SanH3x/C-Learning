@@ -87,3 +87,5 @@ Os executáveis seguem o padrão `p<fase>_<nome>`, por exemplo `p02_buffer`, `p0
 Estudante de graduação com foco em programação e ciência de dados, construindo base técnica em C++ como complemento ao trabalho já desenvolvido em Python (ver [PortifolioPython](https://github.com/SanH3x/PortifolioPython)).
 
 Feedback e sugestões são bem-vindos via issues. Licença: [MIT](LICENSE).
+
+Observação: Se estiver usando a skill Ponytail, digite /ponytail [full]
