@@ -40,7 +40,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar clang-format (versão fixa)
-        run: pip install clang-format==23.1.5
+        run: python -m pip install clang-format==23.1.5
       - name: Verificar
-        find phases projects -type f \ ( -name '*.cpp' -o -name '*.hpp' \) -not -path '*/third_party/*' \
-        -not -path '*/eigen-*/*' | xargs clang-format --dry-run --Werror 
+        shell: bash
+        run: |
+          find phases projects -type f \( -name '*.cpp' -o -name '*.hpp' \) \
+            -not -path '*/third_party/*' \ -not -path '*/eigen-*/*' \
+            -print0 | xargs -0 -r clang-format --dry-run --Werror
