@@ -1,0 +1,11 @@
+*.so
+*.pyd
+*.dll
+*.o
+*.obj
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.venv/
+results/*.json
