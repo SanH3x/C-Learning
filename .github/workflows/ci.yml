@@ -42,4 +42,5 @@ jobs:
       - name: Instalar clang-format (versão fixa)
         run: pip install clang-format==23.1.5
       - name: Verificar
-        run: find phases projects -type f \( -name '*.cpp' -o -name '*.hpp' \) "-not -path '*/third_party/*' -not -path '*/eigen-*/*' | xargs clang-format --dry-run --Werror | xargs clang-format --dry-run --Werror
+        find phases projects -type f \ ( -name '*.cpp' -o -name '*.hpp' \) -not -path '*/third_party/*' \
+        -not -path '*/eigen-*/*' | xargs clang-format --dry-run --Werror 
