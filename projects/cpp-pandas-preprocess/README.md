@@ -60,6 +60,8 @@ Se o executável `python` não for o UCRT64, confirme com `which python` e `pyth
 
 Em Windows nativo, a alternativa é executar os mesmos comandos pelo **MSYS2 UCRT64**, garantindo que o arquivo `.pyd` seja criado no diretório do projeto. Não misture o Python oficial de `python.org` com o Python MinGW do MSYS2 no mesmo ambiente virtual.
 
+Caso tenha virtualizado depois de criar o projeto, ative com source .venv/bin/activate.
+
 ## Interpretação do ganho
 
 O ganho é calculado como:
