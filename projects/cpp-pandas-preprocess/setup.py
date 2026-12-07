@@ -1,3 +1,5 @@
+# Ignore o erro no pybind11, como a lib está instalado no projeto e não no venv, o setup.py demonstra o erro
+
 import os
 import shutil
 import sys

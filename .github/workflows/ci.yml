@@ -45,5 +45,5 @@ jobs:
         shell: bash
         run: |
           find phases projects -type f \( -name '*.cpp' -o -name '*.hpp' \) \
-            -not -path '*/third_party/*' \ -not -path '*/eigen-*/*' \
+            -not -path '*/third_party/*' -not -path '*/eigen-*/*' \
             -print0 | xargs -0 -r clang-format --dry-run --Werror
