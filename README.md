@@ -35,7 +35,7 @@ Documentação completa: [projects/tasks-api/README.md](projects/tasks-api/READM
 | [4](phases/04-stl) | STL | Containers, adaptadores, iteradores, algoritmos | Concluída |
 | [5](phases/05-modern-cpp) | C++ moderno | `optional`, lambdas, `std::async`/`future` | Concluída |
 | [6](phases/06-backend) | Back-end | Crow, REST, SQLite, CMake | Concluída |
-| [7](phases/Data science) | Eigen, pybind11, LibTorch | Concluída |
+| [6](phases/07-datascience) | Data Science | Eigen, pybind11, LibTorch | Concluída |
 | 8 | Boas práticas | Testes, CI, sanitizers, Valgrind, GDB | Em andamento |
 
 Detalhes e próximos passos em [docs/ROADMAP.md](docs/ROADMAP.md).
