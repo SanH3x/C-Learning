@@ -10,7 +10,7 @@ A trilha tem oito fases. Cada fase fica em `phases/<NN>-<tema>/` com um README p
 | 4 | STL | Containers, adaptadores, iteradores e algoritmos | Concluída |
 | 5 | C++ moderno | `optional`, lambdas, `std::async`/`future` | Concluída |
 | 6 | Back-end | API REST com Crow e SQLite, CMake | Concluída |
-| 7 | Data science | Álgebra linear com Eigen, interoperabilidade com Python (pybind11), LibTorch | Planejada |
+| 7 | Data science | Álgebra linear com Eigen, interoperabilidade com Python (pybind11), LibTorch | Concluída |
 | 8 | Boas práticas | Testes, CI, sanitizers, Valgrind, GDB | Em andamento |
 
 ## Fase 8 — o que já existe no repositório
