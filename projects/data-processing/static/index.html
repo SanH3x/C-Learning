@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Processing API — Visualizador</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Data Processing</h1>
+        <p class="sub">Visualizador de datasets, processamentos e estatísticas</p>
+      </div>
+      <div id="health" class="health" role="status">
+        <i></i><span>Verificando API…</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== Coluna lateral ===== -->
+    <aside class="sidebar">
+
+      <section class="card">
+        <h2>Enviar CSV</h2>
+        <form id="upload-form" class="form">
+          <label for="csv-file">Arquivo (separado por vírgula)</label>
+          <input id="csv-file" type="file" accept=".csv,text/csv">
+
+          <label for="csv-nome">Nome do dataset</label>
+          <input id="csv-nome" type="text" placeholder="ex.: vendas" autocomplete="off">
+
+          <button class="btn primary" type="submit">Enviar dataset</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Datasets</h2>
+          <button id="btn-reload-list" class="btn ghost small" type="button">Atualizar</button>
+        </div>
+        <ul id="dataset-list" class="lista">
+          <li class="vazio">Carregando…</li>
+        </ul>
+      </section>
+
+    </aside>
+
+    <!-- ===== Área principal ===== -->
+    <main class="conteudo">
+
+      <section id="empty-main" class="card vazio-grande">
+        <h2>Selecione um dataset</h2>
+        <p>Escolha um conjunto de dados na lista ao lado ou envie um novo CSV para começar.</p>
+      </section>
+
+      <div id="main" hidden>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="dataset-title">—</h2>
+              <p id="dataset-meta" class="meta"></p>
+            </div>
+            <div class="acoes">
+              <button id="btn-refresh" class="btn ghost" type="button">Atualizar</button>
+              <button id="btn-process" class="btn primary" type="button">Processar dados</button>
+            </div>
+          </div>
+          <div id="job-box" class="job-box" hidden></div>
+        </section>
+
+        <section class="card">
+          <h2>Estatísticas</h2>
+
+          <form id="filter-form" class="filtro">
+            <div>
+              <label for="f-col">Coluna</label>
+              <select id="f-col"></select>
+            </div>
+            <div>
+              <label for="f-op">Condição</label>
+              <select id="f-op">
+                <option value="gt">maior que</option>
+                <option value="gte">maior ou igual a</option>
+                <option value="lt">menor que</option>
+                <option value="lte">menor ou igual a</option>
+                <option value="eq">igual a</option>
+                <option value="neq">diferente de</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-val">Valor</label>
+              <input id="f-val" type="number" step="any" required>
+            </div>
+            <div class="filtro-botoes">
+              <button class="btn primary" type="submit">Filtrar</button>
+              <button id="btn-clear-filter" class="btn ghost" type="button">Limpar</button>
+            </div>
+          </form>
+
+          <p id="filter-info" class="aviso" hidden></p>
+          <p id="stats-empty" class="vazio-bloco" hidden></p>
+
+          <div id="stats-grid" class="grade-colunas"></div>
+        </section>
+
+        <section id="cv-card" class="card" hidden>
+          <h2>Variabilidade relativa por coluna</h2>
+          <p class="meta">Desvio padrão dividido pela média (coeficiente de variação). Permite comparar colunas de escalas diferentes.</p>
+          <div id="cv-bars" class="barras"></div>
+        </section>
+
+        <section class="card">
+          <h2>Histórico de processamento</h2>
+          <div class="tabela-wrap">
+            <table class="tabela">
+              <thead>
+                <tr><th>Job</th><th>Status</th><th>Criado em</th><th>Finalizado em</th><th>Mensagem</th></tr>
+              </thead>
+              <tbody id="jobs-body">
+                <tr><td colspan="5" class="vazio">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

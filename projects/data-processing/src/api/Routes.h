@@ -240,7 +240,11 @@ inline void registrarRotas(crow::SimpleApp& app)
         resposta["jobs"] = std::move(itens);
         return resposta;
     });
-
+    CROW_ROUTE(app, "/")
+    ([](const crow::request&, crow::response& res) {
+        res.set_static_file_info("index.html");
+        res.end();
+    });
     CROW_ROUTE(app, "/api/health")
     ([]() {
         return "ok\n";
