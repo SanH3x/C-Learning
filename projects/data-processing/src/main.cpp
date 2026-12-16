@@ -7,7 +7,7 @@ int main()
 
     api::registrarRotas(app);
 
-    app.port(8080).multithreaded().run();
+    app.port(5000).multithreaded().run();
 
     return 0;
 }
