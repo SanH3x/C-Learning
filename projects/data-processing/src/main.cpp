@@ -1,8 +1,7 @@
-#include "crow.h"
 #include "api/Routes.h"
+#include "crow.h"
 
-int main()
-{
+int main() {
     crow::SimpleApp app;
 
     api::registrarRotas(app);
