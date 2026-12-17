@@ -26,19 +26,6 @@
     <aside class="sidebar">
 
       <section class="card">
-        <h2>Enviar CSV</h2>
-        <form id="upload-form" class="form">
-          <label for="csv-file">Arquivo (separado por vírgula)</label>
-          <input id="csv-file" type="file" accept=".csv,text/csv">
-
-          <label for="csv-nome">Nome do dataset</label>
-          <input id="csv-nome" type="text" placeholder="ex.: vendas" autocomplete="off">
-
-          <button class="btn primary" type="submit">Enviar dataset</button>
-        </form>
-      </section>
-
-      <section class="card">
         <div class="card-head">
           <h2>Datasets</h2>
           <button id="btn-reload-list" class="btn ghost small" type="button">Atualizar</button>
@@ -55,7 +42,7 @@
 
       <section id="empty-main" class="card vazio-grande">
         <h2>Selecione um dataset</h2>
-        <p>Escolha um conjunto de dados na lista ao lado ou envie um novo CSV para começar.</p>
+        <p>Escolha um conjunto de dados da lista ao lado.</p>
       </section>
 
       <div id="main" hidden>

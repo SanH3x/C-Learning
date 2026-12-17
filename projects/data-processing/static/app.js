@@ -99,7 +99,7 @@ function renderDatasets() {
   const ul = $("#dataset-list");
 
   if (!state.datasets.length) {
-    ul.innerHTML = `<li class="vazio">Nenhum dataset enviado ainda.</li>`;
+    ul.innerHTML = `<li class="vazio">Nenhum dataset no banco de dados.</li>`;
     return;
   }
 
@@ -140,44 +140,6 @@ function preencherColunasFiltro() {
   $("#f-col").innerHTML = colunas
     .map((c) => `<option value="${esc(c)}">${esc(c)}</option>`)
     .join("");
-}
-
-/* ---------- upload ---------- */
-
-async function uploadCsv(evento) {
-  evento.preventDefault();
-
-  const arquivo = $("#csv-file").files[0];
-  if (!arquivo) {
-    toast("Selecione um arquivo CSV.", "erro");
-    return;
-  }
-
-  const nome = $("#csv-nome").value.trim() || arquivo.name.replace(/\.csv$/i, "");
-  const conteudo = (await arquivo.text()).replace(/^\uFEFF/, ""); // remove BOM, se houver
-
-  // A API só entende vírgula. CSVs exportados pelo Excel em português
-  // costumam usar ponto e vírgula, então avisamos antes de enviar.
-  const primeiraLinha = conteudo.split(/\r?\n/, 1)[0] || "";
-  if (primeiraLinha.includes(";") && !primeiraLinha.includes(",")) {
-    toast("Este CSV usa ponto e vírgula. A API aceita só vírgula; exporte novamente com vírgula.", "erro");
-    return;
-  }
-
-  try {
-    const criado = await api(`/api/datasets?nome=${encodeURIComponent(nome)}`, {
-      method: "POST",
-      headers: { "Content-Type": "text/csv" },
-      body: conteudo,
-    });
-
-    toast(`Dataset "${criado.nome}" enviado (#${criado.id}).`, "ok");
-    $("#upload-form").reset();
-    await loadDatasets();
-    await selectDataset(criado.id);
-  } catch (e) {
-    toast(e.message, "erro");
-  }
 }
 
 /* ---------- processamento (job) ---------- */
@@ -409,21 +371,16 @@ function limparFiltro() {
 document.addEventListener("DOMContentLoaded", () => {
   checkHealth();
   setInterval(checkHealth, 15000);
-  loadDatasets();
+  // Os dados já estão no PostgreSQL: abre o dataset mais recente (a API lista do mais novo ao mais antigo).
+  loadDatasets().then(() => {
+    if (state.datasets.length) selectDataset(state.datasets[0].id);
+  });
 
-  $("#upload-form").addEventListener("submit", uploadCsv);
   $("#btn-reload-list").addEventListener("click", loadDatasets);
 
   $("#dataset-list").addEventListener("click", (ev) => {
     const botao = ev.target.closest("button[data-id]");
     if (botao) selectDataset(Number(botao.dataset.id));
-  });
-
-  $("#csv-file").addEventListener("change", (ev) => {
-    const arquivo = ev.target.files[0];
-    if (arquivo && !$("#csv-nome").value.trim()) {
-      $("#csv-nome").value = arquivo.name.replace(/\.csv$/i, "");
-    }
   });
 
   $("#btn-process").addEventListener("click", processDataset);
