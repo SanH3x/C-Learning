@@ -85,6 +85,18 @@ public:
         return resultado[0][0].as<std::string>();
     }
 
+    void atualizarDados(int id, const std::string& conteudo, int quantidadeLinhas)
+    {
+        auto conexao = db::conectar();
+        pqxx::work txn(conexao);
+
+        txn.exec(
+            "UPDATE datasets SET dados_brutos = $1, quantidade_linhas = $2 WHERE id = $3",
+            pqxx::params{conteudo, quantidadeLinhas, id});
+
+        txn.commit();
+    }
+
 private:
     std::string colunasParaArray(const std::vector<std::string>& colunas)
     {

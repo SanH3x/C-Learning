@@ -3,44 +3,46 @@
    ============================================================ */
 
 :root {
-  --bg: #f4f6f8;
+  /* Tema claro: azul-lavanda pastel com contraste funcional */
+  --bg: #f7f8fc;
   --surface: #ffffff;
-  --text: #1b2430;
-  --muted: #667085;
-  --line: #e2e7ee;
-  --accent: #0f766e;
+  --text: #1f2942;
+  --muted: #53617a;
+  --line: #d5dcec;
+  --accent: #5267b8;
   --accent-ink: #ffffff;
-  --accent-soft: #d6f1ed;
-  --ok: #157f3c;
-  --ok-soft: #dcf5e4;
-  --warn: #a35a06;
-  --warn-soft: #fdecc8;
-  --err: #b42318;
-  --err-soft: #fde4e1;
-  --info-soft: #e4ebf7;
+  --accent-soft: #e7ebff;
+  --ok: #247a5a;
+  --ok-soft: #ddf4e8;
+  --warn: #916000;
+  --warn-soft: #fff0c9;
+  --err: #b43b4a;
+  --err-soft: #fce3e7;
+  --info-soft: #e4eefb;
   --radius: 12px;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow: 0 1px 2px rgba(31, 41, 66, 0.06), 0 8px 24px rgba(82, 103, 184, 0.05);
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f141b;
-    --surface: #161d27;
-    --text: #e6eaf0;
-    --muted: #98a2b3;
-    --line: #263040;
-    --accent: #2dd4bf;
+    /* Tema escuro: superfícies azul-marinho e acentos pastel legíveis */
+    --bg: #11182c;
+    --surface: #1b2540;
+    --text: #f3f5ff;
+    --muted: #b8c1d8;
+    --line: #35415f;
+    --accent: #4ade80;
     --accent-ink: #06211e;
     --accent-soft: #123631;
-    --ok: #4ade80;
-    --ok-soft: #12301f;
-    --warn: #fbbf24;
-    --warn-soft: #3a2c0b;
-    --err: #f87171;
-    --err-soft: #3b1816;
-    --info-soft: #1c2740;
-    --shadow: none;
+    --ok: #7ed6ad;
+    --ok-soft: #1d493b;
+    --warn: #ffd37a;
+    --warn-soft: #4b3b1d;
+    --err: #ff9ca8;
+    --err-soft: #512934;
+    --info-soft: #263a5a;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   }
 }
 
@@ -170,10 +172,12 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, .item:focus-visib
   border: 1px solid transparent;
   cursor: pointer;
   background: var(--bg);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
   color: var(--text);
 }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover { filter: brightness(1.07); }
+.btn:not(:disabled):active { transform: translateY(1px); }
 .btn.ghost { border-color: var(--line); background: transparent; }
 .btn.ghost:hover { background: var(--bg); }
 .btn.small { padding: 5px 10px; font-size: 13px; }
@@ -354,5 +358,5 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, .item:focus-visib
 
 @media (prefers-color-scheme: dark) {
   .toast.ok   { color: #052e16; }
-  .toast.erro { color: #2a0a08; }
+  .toast.erro { color: #351016; }
 }

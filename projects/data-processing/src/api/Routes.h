@@ -245,6 +245,134 @@ inline void registrarRotas(crow::SimpleApp& app)
         res.set_static_file_info("index.html");
         res.end();
     });
+    // ---------------------------------------------------------------
+    // GET /api/datasets/{id}/rows -- linhas (produtos) do dataset
+    // ---------------------------------------------------------------
+    CROW_ROUTE(app, "/api/datasets/<int>/rows").methods(crow::HTTPMethod::GET)
+    ([&](int datasetId) {
+        auto brutos = datasetRepo.buscarDadosBrutos(datasetId);
+        if (!brutos)
+        {
+            crow::json::wvalue erro;
+            erro["erro"] = "Dataset nao encontrado";
+            return crow::response(404, erro);
+        }
+
+        auto parseado = csv::parsear(*brutos);
+        if (!parseado)
+        {
+            crow::json::wvalue erro;
+            erro["erro"] = parseado.error();
+            return crow::response(422, erro);
+        }
+
+        std::vector<crow::json::wvalue> linhas;
+        for (const auto& l : parseado->linhas)
+        {
+            crow::json::wvalue item;
+            item = l;
+            linhas.push_back(std::move(item));
+        }
+
+        crow::json::wvalue resposta;
+        resposta["colunas"] = parseado->cabecalho;
+        resposta["linhas"] = std::move(linhas);
+        return crow::response(200, resposta);
+    });
+
+    // ---------------------------------------------------------------
+    // POST /api/datasets/{id}/rows -- adiciona um produto ao dataset
+    // Corpo: {"produto":"Teclado","preco":"89.90","quantidade":"15"}
+    // (valores como texto). O dataset precisa ter as colunas produto,
+    // preco e quantidade; uma coluna "id", se existir, recebe o proximo numero.
+    // Depois de adicionar, reprocesse o dataset para atualizar as estatisticas.
+    // ---------------------------------------------------------------
+    CROW_ROUTE(app, "/api/datasets/<int>/rows").methods(crow::HTTPMethod::POST)
+    ([&](const crow::request& req, int datasetId) {
+        auto erro = [](int codigo, const std::string& mensagem) {
+            crow::json::wvalue e;
+            e["erro"] = mensagem;
+            return crow::response(codigo, e);
+        };
+
+        auto corpo = crow::json::load(req.body);
+        if (!corpo)
+            return erro(400, "JSON invalido no corpo da requisicao");
+
+        for (const char* campo : {"produto", "preco", "quantidade"})
+            if (!corpo.has(campo) || corpo[campo].t() != crow::json::type::String)
+                return erro(400, std::string("Campo '") + campo + "' e obrigatorio e deve ser texto");
+
+        std::string produto = corpo["produto"].s();
+        std::string preco = corpo["preco"].s();
+        std::string quantidade = corpo["quantidade"].s();
+        produto = csv::aparar(produto);
+
+        // O CSV e dividido por virgula, entao o nome nao pode ter virgula nem quebra de linha.
+        if (produto.empty() || produto.find_first_of(",\r\n") != std::string::npos)
+            return erro(400, "Nome do produto vazio ou com virgula/quebra de linha");
+
+        auto numeroPreco = csv::paraNumero(csv::aparar(preco));
+        auto numeroQuantidade = csv::paraNumero(csv::aparar(quantidade));
+        if (!numeroPreco || *numeroPreco < 0)
+            return erro(400, "preco precisa ser um numero maior ou igual a 0 (use ponto: 89.90)");
+        if (!numeroQuantidade || *numeroQuantidade < 0)
+            return erro(400, "quantidade precisa ser um numero maior ou igual a 0");
+
+        auto brutos = datasetRepo.buscarDadosBrutos(datasetId);
+        if (!brutos)
+            return erro(404, "Dataset nao encontrado");
+
+        auto parseado = csv::parsear(*brutos);
+        if (!parseado)
+            return erro(422, parseado.error());
+
+        const auto& cabecalho = parseado->cabecalho;
+        auto indice = [&](const std::string& nome) -> int {
+            auto it = std::find(cabecalho.begin(), cabecalho.end(), nome);
+            return it == cabecalho.end() ? -1 : static_cast<int>(it - cabecalho.begin());
+        };
+
+        for (const char* obrigatoria : {"produto", "preco", "quantidade"})
+            if (indice(obrigatoria) < 0)
+                return erro(422, std::string("O dataset nao tem a coluna '") + obrigatoria + "'");
+
+        // Nova linha na ordem do cabecalho; colunas extras ficam vazias.
+        std::vector<std::string> nova(cabecalho.size());
+        nova[indice("produto")] = produto;
+        nova[indice("preco")] = csv::aparar(preco);
+        nova[indice("quantidade")] = csv::aparar(quantidade);
+
+        int colunaId = indice("id");
+        if (colunaId >= 0)
+        {
+            double maior = 0;
+            for (const auto& l : parseado->linhas)
+                if (auto n = csv::paraNumero(l[colunaId]))
+                    maior = std::max(maior, *n);
+            nova[colunaId] = std::to_string(static_cast<long long>(maior) + 1);
+        }
+
+        std::string linha;
+        for (size_t i = 0; i < nova.size(); ++i)
+        {
+            if (i > 0) linha += ",";
+            linha += nova[i];
+        }
+
+        std::string conteudo = *brutos;
+        if (!conteudo.empty() && conteudo.back() != '\n') conteudo += '\n';
+        conteudo += linha + "\n";
+
+        int totalLinhas = static_cast<int>(parseado->linhas.size()) + 1;
+        datasetRepo.atualizarDados(datasetId, conteudo, totalLinhas);
+
+        crow::json::wvalue resposta;
+        resposta["mensagem"] = "produto adicionado";
+        resposta["quantidade_linhas"] = totalLinhas;
+        return crow::response(201, resposta);
+    });
+
     CROW_ROUTE(app, "/api/health")
     ([]() {
         return "ok\n";

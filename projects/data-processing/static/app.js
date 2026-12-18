@@ -132,14 +132,61 @@ async function selectDataset(id) {
   preencherColunasFiltro();
   $("#f-val").value = "";
 
-  await Promise.all([loadStats(), loadJobs()]);
+  await Promise.all([loadStats(), loadJobs(), loadRows()]);
 }
 
 function preencherColunasFiltro() {
-  const colunas = (state.selected && state.selected.colunas) || [];
+  // a coluna id não serve de filtro estatístico
+  const colunas = ((state.selected && state.selected.colunas) || [])
+    .filter((c) => c.toLowerCase() !== "id");
   $("#f-col").innerHTML = colunas
     .map((c) => `<option value="${esc(c)}">${esc(c)}</option>`)
     .join("");
+}
+
+/* ---------- produtos (linhas do dataset) ---------- */
+
+async function loadRows() {
+  const id = state.selectedId;
+
+  try {
+    const dados = await api(`/api/datasets/${id}/rows`);
+    if (id !== state.selectedId) return;
+
+    $("#rows-head").innerHTML =
+      `<tr>${dados.colunas.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
+    $("#rows-body").innerHTML = dados.linhas
+      .map((l) => `<tr>${l.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`)
+      .join("");
+  } catch (e) {
+    toast(e.message, "erro");
+  }
+}
+
+async function adicionarProduto(evento) {
+  evento.preventDefault();
+  if (!state.selectedId) return;
+
+  try {
+    await api(`/api/datasets/${state.selectedId}/rows`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        produto: $("#p-nome").value,
+        preco: $("#p-preco").value,
+        quantidade: $("#p-qtd").value,
+      }),
+    });
+
+    toast("Produto adicionado.", "ok");
+    $("#produto-form").reset();
+
+    await loadDatasets();                  // atualiza a contagem de linhas
+    await selectDataset(state.selectedId); // recarrega tabela, estatísticas e histórico
+    processDataset();                      // recalcula as estatísticas com o novo produto
+  } catch (e) {
+    toast(e.message, "erro");
+  }
 }
 
 /* ---------- processamento (job) ---------- */
@@ -235,7 +282,8 @@ function renderStatsVazio(mensagem) {
 }
 
 function renderStats(dados) {
-  const lista = dados.estatisticas || [];
+  // a coluna id não é uma medida: fica fora das estatísticas e da variabilidade
+  const lista = (dados.estatisticas || []).filter((e) => e.coluna.toLowerCase() !== "id");
   const info = $("#filter-info");
 
   if (dados.filtro_aplicado) {
@@ -386,9 +434,10 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#btn-process").addEventListener("click", processDataset);
   $("#btn-refresh").addEventListener("click", async () => {
     await loadDatasets();
-    if (state.selectedId) await Promise.all([loadStats(), loadJobs()]);
+    if (state.selectedId) await Promise.all([loadStats(), loadJobs(), loadRows()]);
   });
 
+  $("#produto-form").addEventListener("submit", adicionarProduto);
   $("#filter-form").addEventListener("submit", aplicarFiltro);
   $("#btn-clear-filter").addEventListener("click", limparFiltro);
 });
